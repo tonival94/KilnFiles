@@ -20,6 +20,9 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.serialization import BestAvailableEncryption, pkcs12
 from cryptography.x509.oid import NameOID
 
+# Do not change SALT or the certificate name below: they were chosen when the app was still called
+# Material Files, and changing either one produces a different signing key, so installed copies
+# could no longer be updated.
 SALT = b"tonival94/MaterialFiles release signing key v1"
 # Order of the NIST P-256 group.
 P256_ORDER = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551

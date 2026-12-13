@@ -1,10 +1,12 @@
-# Material Files (tonival94 fork)
+# Kiln Files
 
-[![Android CI status](https://github.com/tonival94/MaterialFiles/workflows/Android%20CI/badge.svg)](https://github.com/tonival94/MaterialFiles/actions) [![GitHub release](https://img.shields.io/github/v/release/tonival94/MaterialFiles)](https://github.com/tonival94/MaterialFiles/releases) [![License](https://img.shields.io/github/license/tonival94/MaterialFiles?color=blue)](LICENSE)
+[![Android CI status](https://github.com/tonival94/KilnFiles/workflows/Android%20CI/badge.svg)](https://github.com/tonival94/KilnFiles/actions) [![GitHub release](https://img.shields.io/github/v/release/tonival94/KilnFiles)](https://github.com/tonival94/KilnFiles/releases) [![License](https://img.shields.io/github/license/tonival94/KilnFiles?color=blue)](LICENSE)
 
 An open source Material Design file manager, for Android 6.0+.
 
-This is a fork of [Material Files](https://github.com/zhanghai/MaterialFiles) by Hai Zhang, **maintained by [tonival94](https://github.com/tonival94)**. It is not affiliated with or endorsed by the original author. Report problems and requests in [this repository's issues](https://github.com/tonival94/MaterialFiles/issues), not to the original project.
+Kiln Files is a fork of [Material Files](https://github.com/zhanghai/MaterialFiles) by Hai Zhang, **maintained by [tonival94](https://github.com/tonival94)**. It is not affiliated with or endorsed by the original author. Report problems and requests in [this repository's issues](https://github.com/tonival94/KilnFiles/issues), not to the original project.
+
+It was published as "Material Files (tonival94 fork)" until version 1.7.5-tv4. The application ID did not change, so existing installations update normally.
 
 The fork collects bug fixes and features that were proposed for the original app but not merged, plus its own fixes and features. Credit for the integrated pull requests goes to their authors; each one keeps its original author in the history.
 
@@ -28,7 +30,7 @@ The fork collects bug fixes and features that were proposed for the original app
 
 ## Download
 
-Signed APKs are published in [Releases](https://github.com/tonival94/MaterialFiles/releases), and can be installed and updated with [Obtainium](https://github.com/ImranR98/Obtainium) using `https://github.com/tonival94/MaterialFiles`.
+Signed APKs are published in [Releases](https://github.com/tonival94/KilnFiles/releases), and can be installed and updated with [Obtainium](https://github.com/ImranR98/Obtainium) using `https://github.com/tonival94/KilnFiles`.
 
 - **Application ID** `me.zhanghai.android.files.tonival94`: as the original author asks for builds signed with a different certificate, the fork uses its own package name, so it installs next to the official app instead of conflicting with it.
 - **No Google services**: release builds don't include Firebase (analytics and crash reporting), like the F-Droid build of the original.
@@ -69,7 +71,7 @@ Signed APKs are published in [Releases](https://github.com/tonival94/MaterialFil
 - Readable error messages, and going back when the current folder no longer exists ([#1613](https://github.com/zhanghai/MaterialFiles/issues/1613), [#1530](https://github.com/zhanghai/MaterialFiles/issues/1530))
 - Deleting images from the image viewer on SMB and WebDAV ([#1472](https://github.com/zhanghai/MaterialFiles/issues/1472), [#1538](https://github.com/zhanghai/MaterialFiles/issues/1538))
 
-## Why Material Files?
+## Why the original Material Files?
 
 *In the words of the original author, Hai Zhang:*
 

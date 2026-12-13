@@ -131,7 +131,7 @@ for color_index in "${!CUSTOM_COLORS[@]}"; do
             primary_color="${color}"
         fi
         cat >>"${CUSTOM_THEMES_XML}" <<EOF
-    <style name="Theme.MaterialFiles${theme_suffix}.${color}">
+    <style name="Theme.KilnFiles${theme_suffix}.${color}">
         <item name="colorPrimary">@color/${primary_color}</item>
     </style>
 EOF
@@ -144,7 +144,7 @@ for color_index in "${!CUSTOM_COLORS[@]}"; do
     for theme_suffix in "${THEME_SUFFIXES[@]}"; do
         color="${CUSTOM_COLORS[color_index]}"
         cat >>"${CUSTOM_THEMES_XML}" <<EOF
-    <style name="Theme.MaterialFiles${theme_suffix}.${color}.Black" />
+    <style name="Theme.KilnFiles${theme_suffix}.${color}.Black" />
 EOF
     done
 done
@@ -162,7 +162,7 @@ for color_index in "${!CUSTOM_COLORS[@]}"; do
     for theme_suffix in "${THEME_SUFFIXES[@]}"; do
         color="${CUSTOM_COLORS[color_index]}"
         cat >>"${CUSTOM_THEMES_NIGHT_XML}" <<EOF
-    <style name="Theme.MaterialFiles${theme_suffix}.${color}.Black">
+    <style name="Theme.KilnFiles${theme_suffix}.${color}.Black">
         <item name="colorPrimaryDark">@color/color_primary_dark_black</item>
         <item name="colorSurface">@android:color/black</item>
     </style>

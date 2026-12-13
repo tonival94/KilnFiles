@@ -67,9 +67,9 @@ object CustomThemeHelper {
         val resources = context.resources
         val baseThemeName = resources.getResourceName(baseThemeRes)
         val customThemeName = if (Settings.MATERIAL_DESIGN_3.valueCompat) {
-            val defaultThemeName = resources.getResourceEntryName(R.style.Theme_MaterialFiles)
+            val defaultThemeName = resources.getResourceEntryName(R.style.Theme_KilnFiles)
             val material3ThemeName =
-                resources.getResourceEntryName(R.style.Theme_MaterialFiles_Material3)
+                resources.getResourceEntryName(R.style.Theme_KilnFiles_Material3)
             baseThemeName.replace(defaultThemeName, material3ThemeName)
         } else {
             val themeColorName =
