@@ -7,15 +7,15 @@
 
 <resources>
 
-    <style name="Platform.V27.Theme.MaterialFiles" parent="Platform.V23.Theme.MaterialFiles">
+    <style name="Platform.V27.Theme.KilnFiles" parent="Platform.V23.Theme.KilnFiles">
         <item name="android:navigationBarColor">?colorPrimaryDark</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
         <item name="android:windowLightNavigationBar">?isLightTheme</item>
     </style>
-    <style name="Platform.Theme.MaterialFiles" parent="Platform.V27.Theme.MaterialFiles" />
+    <style name="Platform.Theme.KilnFiles" parent="Platform.V27.Theme.KilnFiles" />
 
-    <style name="Platform.V27.Theme.MaterialFiles.Immersive" parent="Platform.V23.Theme.MaterialFiles.Immersive">
+    <style name="Platform.V27.Theme.KilnFiles.Immersive" parent="Platform.V23.Theme.KilnFiles.Immersive">
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
-    <style name="Platform.Theme.MaterialFiles.Immersive" parent="Platform.V27.Theme.MaterialFiles.Immersive" />
+    <style name="Platform.Theme.KilnFiles.Immersive" parent="Platform.V27.Theme.KilnFiles.Immersive" />
 </resources>

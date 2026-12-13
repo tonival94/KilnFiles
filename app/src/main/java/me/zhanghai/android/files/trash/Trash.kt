@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 Material Files contributors
+ * Copyright (c) 2026 Kiln Files contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -39,6 +39,8 @@ import java.time.format.DateTimeParseException
  * for each of them, recording its original path and when it was deleted.
  */
 object Trash {
+    // Keeps the name used before the app was renamed, so that files already in the trash stay
+    // visible after an update.
     private const val DIRECTORY_NAME = ".Trash-MaterialFiles"
     private const val FILES_DIRECTORY_NAME = "files"
     private const val INFO_DIRECTORY_NAME = "info"

@@ -32,13 +32,13 @@ jobs:
         SIGNING_SECRET: ${{ secrets.KEYSTORE }}
       run: |
         pip install --quiet 'cryptography>=44'
-        python3 .github/scripts/derive_signing_key.py "$RUNNER_TEMP/release.p12" materialfiles
+        python3 .github/scripts/derive_signing_key.py "$RUNNER_TEMP/release.p12" kilnfiles
 
     - name: Build APKs
       env:
         STORE_FILE: ${{ runner.temp }}/release.p12
         STORE_PASSWORD: ${{ secrets.KEYSTORE }}
-        KEY_ALIAS: materialfiles
+        KEY_ALIAS: kilnfiles
         KEY_PASSWORD: ${{ secrets.KEYSTORE }}
       run: ./gradlew assembleRelease assembleDebug
 

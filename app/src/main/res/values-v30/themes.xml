@@ -7,13 +7,13 @@
 
 <resources>
 
-    <style name="Platform.V30.Theme.MaterialFiles" parent="Platform.V29.Theme.MaterialFiles">
+    <style name="Platform.V30.Theme.KilnFiles" parent="Platform.V29.Theme.KilnFiles">
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
-    <style name="Platform.Theme.MaterialFiles" parent="Platform.V30.Theme.MaterialFiles" />
+    <style name="Platform.Theme.KilnFiles" parent="Platform.V30.Theme.KilnFiles" />
 
-    <style name="Platform.V30.Theme.MaterialFiles.Immersive" parent="Platform.V29.Theme.MaterialFiles.Immersive">
+    <style name="Platform.V30.Theme.KilnFiles.Immersive" parent="Platform.V29.Theme.KilnFiles.Immersive">
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
-    <style name="Platform.Theme.MaterialFiles.Immersive" parent="Platform.V30.Theme.MaterialFiles.Immersive" />
+    <style name="Platform.Theme.KilnFiles.Immersive" parent="Platform.V30.Theme.KilnFiles.Immersive" />
 </resources>
