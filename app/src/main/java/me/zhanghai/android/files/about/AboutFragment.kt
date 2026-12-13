@@ -44,14 +44,14 @@ class AboutFragment : Fragment() {
             startActivitySafe(PRIVACY_POLICY_URI.createViewIntent())
         }
 //#endif
-        binding.authorNameLayout.setOnClickListener {
+        binding.authorNameText.setOnClickListener {
             startActivitySafe(AUTHOR_RESUME_URI.createViewIntent())
         }
-        binding.authorGitHubLayout.setOnClickListener {
-            startActivitySafe(AUTHOR_GITHUB_URI.createViewIntent())
+        binding.maintainerNameText.setOnClickListener {
+            startActivitySafe(MAINTAINER_GITHUB_URI.createViewIntent())
         }
-        binding.authorTwitterLayout.setOnClickListener {
-            startActivitySafe(AUTHOR_TWITTER_URI.createViewIntent())
+        binding.authorGitHubLayout.setOnClickListener {
+            startActivitySafe(MAINTAINER_GITHUB_URI.createViewIntent())
         }
     }
 
@@ -60,7 +60,6 @@ class AboutFragment : Fragment() {
         private val PRIVACY_POLICY_URI =
             Uri.parse("https://github.com/tonival94/KilnFiles/blob/master/PRIVACY.md")
         private val AUTHOR_RESUME_URI = Uri.parse("https://resume.zhanghai.me/")
-        private val AUTHOR_GITHUB_URI = Uri.parse("https://github.com/zhanghai")
-        private val AUTHOR_TWITTER_URI = Uri.parse("https://twitter.com/zhanghai95")
+        private val MAINTAINER_GITHUB_URI = Uri.parse("https://github.com/tonival94")
     }
 }
