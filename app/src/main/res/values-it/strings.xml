@@ -349,6 +349,8 @@
 
     <string name="file_item_description_separator">\u0020\u0020\u0020\u0020</string>
     <string name="file_item_action_open_with">Apri con</string>
+    <string name="file_item_action_open_containing_folder">Apri cartella contenitore</string>
+    <string name="file_item_action_open_link_target_folder">Apri cartella di destinazione del collegamento</string>
     <string name="file_item_action_extract">Estrai</string>
     <string name="file_item_action_archive">Comprimi</string>
     <string name="file_item_action_properties">Proprietà</string>

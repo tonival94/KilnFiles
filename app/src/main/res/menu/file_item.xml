@@ -17,6 +17,16 @@
         android:title="@string/file_item_action_open_with" />
 
     <item
+        android:id="@+id/action_open_containing_folder"
+        android:title="@string/file_item_action_open_containing_folder"
+        android:visible="false" />
+
+    <item
+        android:id="@+id/action_open_link_target_folder"
+        android:title="@string/file_item_action_open_link_target_folder"
+        android:visible="false" />
+
+    <item
         android:id="@+id/action_cut"
         android:title="@string/cut" />
 

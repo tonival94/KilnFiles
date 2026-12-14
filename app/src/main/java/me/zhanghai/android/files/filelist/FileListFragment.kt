@@ -1665,6 +1665,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         copyPath(file.path)
     }
 
+    override fun openContainingFolder(file: FileItem) {
+        file.path.parent?.let { navigateTo(it) }
+    }
+
+    override fun openLinkTargetFolder(file: FileItem) {
+        file.symbolicLinkTargetParent?.let { navigateTo(it) }
+    }
+
     override fun restoreFromTrash(file: FileItem) {
         restoreFilesFromTrash(fileItemSetOf(file))
     }

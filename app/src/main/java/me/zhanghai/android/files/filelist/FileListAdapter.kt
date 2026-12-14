@@ -531,6 +531,11 @@ class FileListAdapter(
         menu.findItem(R.id.action_extract).isVisible = file.isArchiveFile
         menu.findItem(R.id.action_archive).isVisible = !isArchivePath
         menu.findItem(R.id.action_add_bookmark).isVisible = isDirectory
+        // Search results and recent files come from many directories.
+        menu.findItem(R.id.action_open_containing_folder).isVisible =
+            isUnsorted && path.parent != null
+        menu.findItem(R.id.action_open_link_target_folder).isVisible =
+            file.symbolicLinkTargetParent != null
         holder.popupMenu.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.action_open_with -> {
@@ -567,6 +572,14 @@ class FileListAdapter(
                 }
                 R.id.action_copy_path -> {
                     listener.copyPath(file)
+                    true
+                }
+                R.id.action_open_containing_folder -> {
+                    listener.openContainingFolder(file)
+                    true
+                }
+                R.id.action_open_link_target_folder -> {
+                    listener.openLinkTargetFolder(file)
                     true
                 }
                 R.id.action_restore -> {
@@ -691,6 +704,8 @@ class FileListAdapter(
         fun showCreateArchiveDialog(file: FileItem)
         fun shareFile(file: FileItem)
         fun copyPath(file: FileItem)
+        fun openContainingFolder(file: FileItem)
+        fun openLinkTargetFolder(file: FileItem)
         fun showCreateSymbolicLinkDialog(file: FileItem)
         fun restoreFromTrash(file: FileItem)
         fun addBookmark(file: FileItem)
