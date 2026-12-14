@@ -866,6 +866,8 @@
     <string name="file_create_link_error_format">Couldn\'t create the link: %1$s</string>
     <string name="settings_show_directory_item_count_title">Show number of items in folders</string>
     <string name="settings_show_directory_item_count_summary">For folders on this device</string>
+    <string name="settings_breadcrumb_keep_left_folders_title">Keep folders you left in the path bar</string>
+    <string name="settings_breadcrumb_keep_left_folders_summary">After going up, the folders you came from stay in grey so you can reopen them with one tap</string>
     <plurals name="file_item_directory_item_count_format">
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
