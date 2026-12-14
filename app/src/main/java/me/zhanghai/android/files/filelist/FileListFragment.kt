@@ -45,6 +45,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -55,6 +56,9 @@ import java8.nio.file.NoSuchFileException
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.application
@@ -85,6 +89,8 @@ import me.zhanghai.android.files.navigation.NavigationFragment
 import me.zhanghai.android.files.navigation.NavigationRootMapLiveData
 import me.zhanghai.android.files.provider.archive.createArchiveRootPath
 import me.zhanghai.android.files.provider.archive.isArchivePath
+import me.zhanghai.android.files.provider.common.createSymbolicLink
+import me.zhanghai.android.files.provider.common.deleteIfExists
 import me.zhanghai.android.files.provider.linux.isLinuxPath
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.terminal.Terminal
@@ -142,7 +148,6 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     ConfirmReplaceFileDialogFragment.Listener, OpenApkDialogFragment.Listener,
     ConfirmDeleteFilesDialogFragment.Listener, CreateArchiveDialogFragment.Listener,
     RenameFileDialogFragment.Listener, BatchRenameDialogFragment.Listener,
-    CreateSymbolicLinkDialogFragment.Listener,
     CreateFileDialogFragment.Listener,
     CreateDirectoryDialogFragment.Listener, NavigateToPathDialogFragment.Listener,
     NavigationFragment.Listener, ShowRequestAllFilesAccessRationaleDialogFragment.Listener,
@@ -1677,13 +1682,85 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         restoreFilesFromTrash(fileItemSetOf(file))
     }
 
-    override fun showCreateSymbolicLinkDialog(file: FileItem) {
-        CreateSymbolicLinkDialogFragment.show(file, this)
+    private val createLinkLauncher =
+        registerForActivityResult(FileListActivity.CreateFileContract(), ::onCreateLinkResult)
+
+    private var linkTarget: Path? = null
+
+    override fun createLink(file: FileItem) {
+        val target = file.path
+        val directory = currentPath
+        lifecycleScope.launch {
+            // Many storages, such as the shared storage of most devices, don't support links, so
+            // check before asking where to put the link.
+            val isSupported = withContext(Dispatchers.IO) { canCreateLinks(directory, target) }
+            if (!isAdded) {
+                return@launch
+            }
+            if (!isSupported) {
+                showToast(R.string.file_create_link_unsupported)
+                return@launch
+            }
+            linkTarget = target
+            createLinkLauncher.launch(
+                Triple(
+                    MimeType.ANY,
+                    getString(R.string.file_create_symbolic_link_name_format, file.name),
+                    directory
+                )
+            )
+        }
     }
 
-    override fun createSymbolicLink(file: FileItem, name: String) {
-        val link = currentPath.resolve(name)
-        FileJobService.createSymbolicLink(link, file.path, requireContext())
+    private fun canCreateLinks(directory: Path, target: Path): Boolean {
+        val probe = directory.resolve(".link-test-${System.nanoTime()}")
+        return try {
+            probe.createSymbolicLink(target)
+            true
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
+        } finally {
+            try {
+                probe.deleteIfExists()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    private fun onCreateLinkResult(link: Path?) {
+        val target = linkTarget
+        linkTarget = null
+        if (link == null || target == null) {
+            return
+        }
+        lifecycleScope.launch {
+            val error = withContext(Dispatchers.IO) {
+                try {
+                    // The file picker has already asked for confirmation if the name was taken.
+                    link.deleteIfExists()
+                    link.createSymbolicLink(target)
+                    null
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    e
+                }
+            }
+            if (!isAdded) {
+                return@launch
+            }
+            if (error == null) {
+                showToast(R.string.file_create_link_success)
+            } else {
+                requireContext().showToast(
+                    getString(
+                        R.string.file_create_link_error_format,
+                        error.localizedMessage ?: error.toString()
+                    )
+                )
+            }
+        }
     }
 
     override fun addBookmark(file: FileItem) {
