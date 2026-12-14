@@ -49,6 +49,17 @@ class TrailData private constructor(
         return TrailData(trail, states, newIndex)
     }
 
+    /** Drops the folders after the current one, which were kept so that they could be reopened. */
+    fun withoutFoldersAfterCurrent(): TrailData =
+        if (currentIndex == trail.lastIndex) {
+            this
+        } else {
+            TrailData(
+                trail.subList(0, currentIndex + 1).toList(),
+                states.subList(0, currentIndex + 1).toMutableList(), currentIndex
+            )
+        }
+
     val pendingState: Parcelable?
         get() = states.set(currentIndex, null)
 

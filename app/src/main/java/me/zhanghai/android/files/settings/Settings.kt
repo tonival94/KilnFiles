@@ -97,6 +97,12 @@ object Settings {
             R.bool.pref_default_value_file_list_show_directory_item_count
         )
 
+    val FILE_LIST_BREADCRUMB_KEEP_LEFT_FOLDERS: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(
+            R.string.pref_key_file_list_breadcrumb_keep_left_folders,
+            R.bool.pref_default_value_file_list_breadcrumb_keep_left_folders
+        )
+
     val TRASH_ENABLED: SettingLiveData<Boolean> =
         BooleanSettingLiveData(
             R.string.pref_key_trash_enabled, R.bool.pref_default_value_trash_enabled
