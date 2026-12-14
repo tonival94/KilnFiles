@@ -587,7 +587,7 @@ class FileListAdapter(
                     true
                 }
                 R.id.action_create_symbolic_link -> {
-                    listener.showCreateSymbolicLinkDialog(file)
+                    listener.createLink(file)
                     true
                 }
                 R.id.action_add_bookmark -> {
@@ -706,7 +706,7 @@ class FileListAdapter(
         fun copyPath(file: FileItem)
         fun openContainingFolder(file: FileItem)
         fun openLinkTargetFolder(file: FileItem)
-        fun showCreateSymbolicLinkDialog(file: FileItem)
+        fun createLink(file: FileItem)
         fun restoreFromTrash(file: FileItem)
         fun addBookmark(file: FileItem)
         fun createShortcut(file: FileItem)
